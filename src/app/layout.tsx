@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JTR ADR organization | Practical Dispute Resolution",
+  title: "HCDR Hudaibuyah center for dispute resolution | Practical Dispute Resolution",
   description:
     "Understand alternative dispute resolution and explore practical ways to address disagreements.",
 };

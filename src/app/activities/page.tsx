@@ -2,13 +2,16 @@ export default function ActivitiesPage() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="/" aria-label="JTR ADR organization home">
+        <a className="brand" href="/" aria-label="HCDR Hudaibuyah center for dispute resolution home">
           <span className="brand-mark" aria-hidden="true">
-            <span className="brand-logo-jtr">JTR</span>
-            <span className="brand-logo-adr">ADR</span>
+            <img
+              src="/images/Gemini_Generated_Image_4qqpye4qqpye4qqp%20(1).png"
+              alt=""
+              className="brand-logo-image"
+            />
           </span>
           <span className="brand-name">
-            <strong>JTR ADR organization</strong>
+            <strong>HCDR Hudaibuyah center for dispute resolution</strong>
             <span>Practical dispute resolution</span>
           </span>
         </a>

@@ -97,13 +97,16 @@ export default function Home() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="JTR ADR organization home">
+        <a className="brand" href="#home" aria-label="HCDR Hudaibuyah center for dispute resolution home">
           <span className="brand-mark" aria-hidden="true">
-            <span className="brand-logo-jtr">JTR</span>
-            <span className="brand-logo-adr">ADR</span>
+            <img
+              src="/images/Gemini_Generated_Image_4qqpye4qqpye4qqp%20(1).png"
+              alt=""
+              className="brand-logo-image"
+            />
           </span>
           <span className="brand-name">
-            <strong>JTR ADR organization</strong>
+            <strong>HCDR Hudaibuyah center for dispute resolution</strong>
             <span>Practical dispute resolution</span>
           </span>
         </a>
@@ -376,9 +379,47 @@ export default function Home() {
               </span>
               <h3>Start a conversation</h3>
               <p>
-                Our contact details are being prepared. They will be added here
-                so you can reach out about your dispute.
+                Follow HCDR for updates and dispute resolution resources.
               </p>
+              <div className="social-links" aria-label="Social media links">
+                <a
+                  className="social-link"
+                  href="https://web.facebook.com/HudaibiyahADR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit the HCDR Facebook page"
+                >
+                  <svg
+                    className="social-icon facebook-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path
+                      d="M13.7 20v-7h2.35l.35-2.73H13.7V8.58c0-.79.22-1.33 1.36-1.33h1.45V4.82a19.3 19.3 0 0 0-2.12-.11c-2.1 0-3.53 1.28-3.53 3.63v2.01H8.5V13.08h2.36v7h2.84Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+                <a
+                  className="social-link"
+                  href="https://www.youtube.com/@HudaibiyahAdr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit the HCDR YouTube channel"
+                >
+                  <svg
+                    className="social-icon youtube-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="currentColor" />
+                    <path d="m10 8.7 6 3.3-6 3.3V8.7Z" fill="white" />
+                  </svg>
+                  <span>YouTube</span>
+                </a>
+              </div>
               <p className="privacy-note">
                 Please don’t share confidential or sensitive case details on
                 this website.
@@ -391,11 +432,14 @@ export default function Home() {
       <footer className="site-footer">
         <a className="brand brand-footer" href="#home">
           <span className="brand-mark" aria-hidden="true">
-            <span className="brand-logo-jtr">JTR</span>
-            <span className="brand-logo-adr">ADR</span>
+            <img
+              src="/images/Gemini_Generated_Image_4qqpye4qqpye4qqp%20(1).png"
+              alt=""
+              className="brand-logo-image"
+            />
           </span>
           <span className="brand-name">
-            <strong>JTR ADR organization</strong>
+            <strong>HCDR Hudaibuyah center for dispute resolution</strong>
             <span>Practical dispute resolution</span>
           </span>
         </a>
