@@ -106,7 +106,7 @@ export default function Home() {
             />
           </span>
           <span className="brand-name">
-            <strong>HCDR Hudaibuyah center for dispute resolution</strong>
+            <strong>HCDR Hudaibiyah center for dispute resolution</strong>
             <span>Practical dispute resolution</span>
           </span>
         </a>
@@ -439,7 +439,7 @@ export default function Home() {
             />
           </span>
           <span className="brand-name">
-            <strong>HCDR Hudaibuyah center for dispute resolution</strong>
+            <strong>HCDR Hudaibiyah center for dispute resolution</strong>
             <span>Practical dispute resolution</span>
           </span>
         </a>

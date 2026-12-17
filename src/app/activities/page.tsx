@@ -1,8 +1,98 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Activities & Sessions | HCDR",
+  description:
+    "Explore HCDR activities, sessions, workshops, and video highlights.",
+};
+
+const activities = [
+  {
+    number: "01",
+    label: "Activity",
+    title: "Mediation support",
+    description:
+      "Structured support that helps people explore their concerns and consider practical ways forward.",
+  },
+  {
+    number: "02",
+    label: "Activity",
+    title: "Training & workshops",
+    description:
+      "Learning opportunities focused on dialogue, negotiation, conflict awareness, and dispute resolution.",
+  },
+  {
+    number: "03",
+    label: "Activity",
+    title: "Community engagement",
+    description:
+      "Outreach and conversations that make alternative dispute resolution more accessible and understandable.",
+  },
+];
+
+const sessions = [
+  {
+    number: "01",
+    label: "Session",
+    title: "Dialogue session",
+    description:
+      "A guided conversation designed to help participants listen, clarify issues, and identify useful next steps.",
+  },
+  {
+    number: "02",
+    label: "Session",
+    title: "ADR information session",
+    description:
+      "An introduction to the available dispute resolution options and when each approach may be useful.",
+  },
+];
+
+const facebookPostSamples = [
+  {
+    type: "Video post",
+    title: "Facebook video 01",
+    description:
+      "Replace this sample link with a Facebook video post URL.",
+    href: "https://web.facebook.com/HudaibiyahADR/videos/",
+    icon: "▶",
+    embed: true,
+    previewImage: undefined,
+  },
+  {
+    type: "Video post",
+    title: "Facebook video 02",
+    description:
+      "Add another Facebook video post URL here when it is ready.",
+    href: "https://web.facebook.com/HudaibiyahADR/videos/",
+    icon: "▶",
+    embed: true,
+    previewImage: undefined,
+  },
+  {
+    type: "Picture post",
+    title: "Facebook picture post",
+    description:
+      "Replace this sample link with a normal Facebook photo post URL.",
+    href: "https://web.facebook.com/photo/?fbid=122112675573570842&set=pcb.122112675771570842",
+    icon: "▧",
+    embed: false,
+    previewImage: "/images/adr%205.jpg",
+  },
+];
+
+function getFacebookVideoEmbedUrl(videoUrl: string) {
+  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoUrl)}&show_text=false&width=560`;
+}
+
 export default function ActivitiesPage() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="/" aria-label="HCDR Hudaibuyah center for dispute resolution home">
+        <a
+          className="brand"
+          href="/"
+          aria-label="HCDR Hudaibiyah center for dispute resolution home"
+        >
           <span className="brand-mark" aria-hidden="true">
             <img
               src="/images/Gemini_Generated_Image_4qqpye4qqpye4qqp%20(1).png"
@@ -11,7 +101,7 @@ export default function ActivitiesPage() {
             />
           </span>
           <span className="brand-name">
-            <strong>HCDR Hudaibuyah center for dispute resolution</strong>
+            <strong>HCDR Hudaibiyah center for dispute resolution</strong>
             <span>Practical dispute resolution</span>
           </span>
         </a>
@@ -21,7 +111,9 @@ export default function ActivitiesPage() {
           <a href="/#methods">ADR methods</a>
           <a href="/#why-adr">Why ADR</a>
           <a href="/#process">How it works</a>
-          <a href="/activities">Activities</a>
+          <a href="/activities" aria-current="page">
+            Activities
+          </a>
         </nav>
 
         <a className="header-cta" href="/">
@@ -29,90 +121,235 @@ export default function ActivitiesPage() {
         </a>
       </header>
 
-      <main style={{ padding: "64px 0 120px" }}>
-        <section
-          style={{
-            width: "min(100% - 96px, 1100px)",
-            margin: "0 auto",
-            padding: "48px 32px",
-            background: "#f5f2eb",
-            border: "1px solid #deddd7",
-          }}
-        >
-          <p className="eyebrow" style={{ marginBottom: "18px" }}>
-            <span className="eyebrow-line" />
-            Our work
+      <main>
+        <section className="activities-hero section-wrap">
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-line" />
+              Our work in practice
+            </p>
+            <h1>
+              Activities &amp; <em>sessions.</em>
+            </h1>
+          </div>
+          <p>
+            Discover how HCDR brings people together through practical
+            programmes, guided conversations, learning opportunities, and
+            community engagement.
           </p>
+        </section>
 
-          <h1 style={{ marginBottom: "18px", fontSize: "clamp(42px, 5vw, 68px)" }}>
-            Activities
-          </h1>
-
-          <p
-            style={{
-              maxWidth: "700px",
-              margin: "0 0 32px",
-              color: "#666d75",
-              fontSize: "14px",
-              lineHeight: 1.9,
-            }}
-          >
-            This page is ready for your upcoming content. Add details about your
-            ADR activities, programmes, services, workshops, or engagement work
-            here.
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "20px",
-            }}
-          >
-            {[
-              "Mediation support",
-              "Negotiation coaching",
-              "Training and workshops",
-              "Community engagement",
-            ].map((item) => (
-              <div
-                key={item}
-                style={{
-                  minHeight: "150px",
-                  padding: "24px",
-                  border: "1px solid #deddd7",
-                  background: "#fffefa",
-                }}
-              >
-                <span
-                  style={{
-                    display: "inline-block",
-                    marginBottom: "18px",
-                    color: "#8d3442",
-                    fontSize: "10px",
-                    letterSpacing: "0.12em",
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Activity
-                </span>
-                <h2
-                  style={{
-                    margin: 0,
-                    color: "#202b3b",
-                    fontSize: "24px",
-                    fontFamily: "Georgia, 'Times New Roman', serif",
-                    fontWeight: 400,
-                  }}
-                >
-                  {item}
+        <section className="activities-section" aria-labelledby="activities-title">
+          <div className="section-wrap">
+            <div className="activities-heading">
+              <div>
+                <p className="eyebrow">
+                  <span className="eyebrow-line" />
+                  What we do
+                </p>
+                <h2 id="activities-title">
+                  Our <em>activities.</em>
                 </h2>
               </div>
+              <p>
+                Every activity is designed to make dispute resolution clearer,
+                more approachable, and more useful for the people involved.
+              </p>
+            </div>
+
+            <div className="activities-grid">
+              {activities.map((activity) => (
+                <article className="activity-card" key={activity.number}>
+                  <div className="activity-card-top">
+                    <span>{activity.number}</span>
+                    <span>{activity.label}</span>
+                  </div>
+                  <h3>{activity.title}</h3>
+                  <p>{activity.description}</p>
+                  <span className="activity-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="sessions-section section-wrap" aria-labelledby="sessions-title">
+          <div className="sessions-intro">
+            <p className="eyebrow">
+              <span className="eyebrow-line" />
+              Guided conversations
+            </p>
+            <h2 id="sessions-title">
+              Sessions built around <em>people.</em>
+            </h2>
+            <p>
+              Sessions create space for participants to understand the issues,
+              hear different perspectives, and consider a constructive way
+              forward.
+            </p>
+          </div>
+
+          <div className="sessions-list">
+            {sessions.map((session) => (
+              <article className="session-card" key={session.number}>
+                <span className="session-number">{session.number}</span>
+                <div>
+                  <span className="session-label">{session.label}</span>
+                  <h3>{session.title}</h3>
+                  <p>{session.description}</p>
+                </div>
+                <span className="session-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </article>
             ))}
           </div>
         </section>
+
+        <section className="video-section" aria-labelledby="videos-title">
+          <div className="section-wrap">
+            <div className="video-heading">
+              <div>
+                <p className="eyebrow eyebrow-light">
+                  <span className="eyebrow-line" />
+                  Watch &amp; learn
+                </p>
+                <h2 id="videos-title">
+                  Video <em>highlights.</em>
+                </h2>
+              </div>
+              <p>
+                Follow HCDR on Facebook and YouTube for activity clips,
+                programme recordings, and updates from our sessions.
+              </p>
+            </div>
+
+            <div className="video-platform-grid">
+              <a
+                className="video-platform-card"
+                href="https://web.facebook.com/HudaibiyahADR"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit the HCDR Facebook page for activity videos"
+              >
+                <span className="video-platform-icon facebook-icon" aria-hidden="true">
+                  f
+                </span>
+                <span>
+                  <strong>Facebook videos</strong>
+                  <span>Watch activity clips and session highlights.</span>
+                </span>
+                <span className="video-platform-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+
+              <a
+                className="video-platform-card"
+                href="https://www.youtube.com/@HudaibiyahAdr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit the HCDR YouTube channel"
+              >
+                <span className="video-platform-icon youtube-icon" aria-hidden="true">
+                  ▶
+                </span>
+                <span>
+                  <strong>YouTube channel</strong>
+                  <span>Watch programmes, sessions, and learning videos.</span>
+                </span>
+                <span className="video-platform-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </div>
+
+            <div className="post-links-heading">
+              <div>
+                <span>Facebook content links</span>
+                <h3>Video posts &amp; picture posts</h3>
+              </div>
+              <p>
+                Video posts are shown with a play icon. Normal picture posts
+                use a photo icon, so the two types are easy to distinguish.
+              </p>
+            </div>
+
+            <div className="post-link-grid">
+              {facebookPostSamples.map((post) => (
+                <article
+                  className={`post-link-card ${post.type === "Video post" ? "video-post" : "picture-post"}`}
+                  key={post.title}
+                >
+                  <div className="post-link-top">
+                    <span className="post-type">{post.type}</span>
+                    <span className="post-icon" aria-hidden="true">
+                      {post.icon}
+                    </span>
+                  </div>
+                  {post.embed ? (
+                    <div className="post-video-frame">
+                      <iframe
+                        src={getFacebookVideoEmbedUrl(post.href)}
+                        title={`${post.title} on Facebook`}
+                        loading="lazy"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        allowFullScreen
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
+                    </div>
+                  ) : (
+                    <div className="post-picture-preview">
+                      <img
+                        src={post.previewImage}
+                        alt="Sample Facebook picture post preview"
+                      />
+                    </div>
+                  )}
+                  <h3>{post.title}</h3>
+                  <p>{post.description}</p>
+                  <a
+                    href={post.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="post-link"
+                  >
+                    {post.embed ? "Watch on Facebook" : "Open picture post"}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <p className="video-note">
+              Replace the sample Facebook URLs above with your exact video or
+              picture-post links.
+            </p>
+          </div>
+        </section>
       </main>
+
+      <footer className="site-footer">
+        <a className="brand brand-footer" href="/">
+          <span className="brand-mark" aria-hidden="true">
+            <img
+              src="/images/Gemini_Generated_Image_4qqpye4qqpye4qqp%20(1).png"
+              alt=""
+              className="brand-logo-image"
+            />
+          </span>
+          <span className="brand-name">
+            <strong>HCDR Hudaibiyah center for dispute resolution</strong>
+            <span>Practical dispute resolution</span>
+          </span>
+        </a>
+        <p>Clearer conversations. Constructive possibilities.</p>
+        <a href="/activities" className="back-to-top">
+          Back to top ↑
+        </a>
+      </footer>
     </>
   );
 }
