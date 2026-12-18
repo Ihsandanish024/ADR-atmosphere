@@ -72,6 +72,14 @@ const facebookPostSamples = [
     icon: "▧",
     embed: "post",
   },
+   {
+    type: "Picture post",
+    title:"Is the court order solution?",
+    discription:"",
+    href: "https://web.facebook.com/photo/?fbid=122108676843570842&set=a.122108676897570842",
+    icon: "▧",
+    embed: "post",
+  },
 ];
 
 function getFacebookVideoEmbedUrl(videoUrl: string) {
@@ -215,7 +223,7 @@ export default function ActivitiesPage() {
                   Watch &amp; learn
                 </p>
                 <h2 id="videos-title">
-                  Video <em>highlights.</em>
+                  Read and watch about us
                 </h2>
               </div>
               <p>
@@ -236,7 +244,7 @@ export default function ActivitiesPage() {
                   f
                 </span>
                 <span>
-                  <strong>Facebook videos</strong>
+                  <strong>Facebook Page</strong>
                   <span>Watch activity clips and session highlights.</span>
                 </span>
                 <span className="video-platform-arrow" aria-hidden="true">
@@ -269,10 +277,6 @@ export default function ActivitiesPage() {
                 <span>Facebook content links</span>
                 <h3>Video posts &amp; picture posts</h3>
               </div>
-              <p>
-                Video posts are shown with a play icon. Normal picture posts
-                use a photo icon, so the two types are easy to distinguish.
-              </p>
             </div>
 
             <div className="post-link-grid">
