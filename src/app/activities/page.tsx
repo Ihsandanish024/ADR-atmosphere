@@ -314,7 +314,7 @@ export default function ActivitiesPage() {
                     </div>
                   ) : null}
                   <h3>{post.title}</h3>
-                  <p>{post.description}</p>
+                  <p>{post.discription}</p>
                   <a
                     href={post.href}
                     target="_blank"
