@@ -86,6 +86,30 @@ const facebookPostSamples = [
   },
 ];
 
+const youtubeContentSamples = [
+  {
+    title: "What is HCDR?",
+    description:
+      "in this video you can know about HCDR Hudaybiyah center for dispute resolution and its ectivities.",
+    href: "https://youtu.be/OGoqw66rHK0",
+    previewImage: "/images/youtube-hcdr-thumbnail.jpg",
+  },
+  {
+    title: "YouTube video 02",
+    description:
+      "Add another YouTube video link and preview image here.",
+    href: "https://www.youtube.com/@HudaibiyahAdr",
+    previewImage: "/images/adr%202.jpg",
+  },
+  {
+    title: "YouTube video 03",
+    description:
+      "Add another YouTube video link and preview image here.",
+    href: "https://www.youtube.com/@HudaibiyahAdr",
+    previewImage: "/images/adr%203.jpg",
+  },
+];
+
 export default function ActivitiesPage() {
   return (
     <>
@@ -315,6 +339,58 @@ export default function ActivitiesPage() {
                     className="post-link"
                   >
                     Open on Facebook
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <div className="post-links-heading youtube-links-heading">
+              <div>
+                <span>YouTube content links</span>
+                <h3>YouTube videos</h3>
+              </div>
+              <p>
+                Replace each sample channel link and preview image with your
+                YouTube video link and its own thumbnail.
+              </p>
+            </div>
+
+            <div className="post-link-grid youtube-link-grid">
+              {youtubeContentSamples.map((video) => (
+                <article className="post-link-card youtube-link-card" key={video.title}>
+                  <div className="post-link-top">
+                    <span className="post-type">YouTube video</span>
+                    <span className="post-icon youtube-icon" aria-hidden="true">
+                      ▶
+                    </span>
+                  </div>
+                  <a
+                    href={video.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="post-preview post-preview-video"
+                    aria-label={`Watch ${video.title} on YouTube`}
+                  >
+                    <img
+                      src={video.previewImage}
+                      alt={`${video.title} preview`}
+                      loading="lazy"
+                    />
+                    <span className="post-preview-overlay" aria-hidden="true">
+                      <span>▶</span>
+                    </span>
+                    <span className="post-preview-label">Watch on YouTube</span>
+                  </a>
+                  <h3>{video.title}</h3>
+                  <p>{video.description}</p>
+                  <a
+                    href={video.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="post-link"
+                  >
+                    Open YouTube video
                     <span aria-hidden="true">↗</span>
                   </a>
                 </article>
