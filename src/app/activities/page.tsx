@@ -55,6 +55,7 @@ const facebookPostSamples = [
     href: "https://web.facebook.com/photo/?fbid=122110816635570842&set=pcb.122110816815570842",
     icon: "▧",
     embed: "post",
+    previewImage: "/images/facebook-modern-city-court.jpg",
   },
   {
     type: "Video post",
@@ -63,6 +64,7 @@ const facebookPostSamples = [
     href: "https://web.facebook.com/reel/1774867730271676",
     icon: "▶",
     embed: "video",
+    previewImage: "/images/facebook-divorce-impact-reel.jpg",
   },
   {
     type: "Picture post",
@@ -71,6 +73,7 @@ const facebookPostSamples = [
     href: "https://web.facebook.com/photo/?fbid=122112675573570842&set=pcb.122112675771570842",
     icon: "▧",
     embed: "post",
+    previewImage: "/images/facebook-mufti-noman-session.jpg",
   },
    {
     type: "Picture post",
@@ -79,16 +82,9 @@ const facebookPostSamples = [
     href: "https://web.facebook.com/photo/?fbid=122108676843570842&set=a.122108676897570842",
     icon: "▧",
     embed: "post",
+    previewImage: "/images/facebook-court-order.jpg",
   },
 ];
-
-function getFacebookVideoEmbedUrl(videoUrl: string) {
-  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoUrl)}&show_text=false&width=560`;
-}
-
-function getFacebookPostEmbedUrl(postUrl: string) {
-  return `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(postUrl)}&show_text=true&width=500`;
-}
 
 export default function ActivitiesPage() {
   return (
@@ -291,28 +287,25 @@ export default function ActivitiesPage() {
                       {post.icon}
                     </span>
                   </div>
-                  {post.embed === "video" ? (
-                    <div className="post-video-frame">
-                      <iframe
-                        src={getFacebookVideoEmbedUrl(post.href)}
-                        title={`${post.title} on Facebook`}
-                        loading="lazy"
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                        allowFullScreen
-                        referrerPolicy="strict-origin-when-cross-origin"
-                      />
-                    </div>
-                  ) : post.embed === "post" ? (
-                    <div className="post-picture-frame">
-                      <iframe
-                        src={getFacebookPostEmbedUrl(post.href)}
-                        title={`${post.title} on Facebook`}
-                        loading="lazy"
-                        allow="encrypted-media; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                      />
-                    </div>
-                  ) : null}
+                  <a
+                    href={post.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`post-preview ${post.embed === "video" ? "post-preview-video" : "post-preview-picture"}`}
+                    aria-label={`Open ${post.title} on Facebook`}
+                  >
+                    <img
+                      src={post.previewImage}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <span className="post-preview-overlay" aria-hidden="true">
+                      <span>{post.icon}</span>
+                    </span>
+                    <span className="post-preview-label">
+                      {post.embed === "video" ? "Watch on Facebook" : "View picture post"}
+                    </span>
+                  </a>
                   <h3>{post.title}</h3>
                   <p>{post.discription}</p>
                   <a
@@ -321,9 +314,7 @@ export default function ActivitiesPage() {
                     rel="noopener noreferrer"
                     className="post-link"
                   >
-                    {post.embed === "video"
-                      ? "Watch on Facebook"
-                      : "Open picture post"}
+                    Open on Facebook
                     <span aria-hidden="true">↗</span>
                   </a>
                 </article>

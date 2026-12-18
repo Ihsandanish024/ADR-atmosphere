@@ -1205,9 +1205,9 @@ h2 em {
   font-weight: 500;
 }
 
-.post-video-frame,
-.post-picture-frame {
+.post-preview {
   position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   margin-top: 22px;
@@ -1215,16 +1215,48 @@ h2 em {
   background: #0f1722;
 }
 
-.post-video-frame iframe,
-.post-picture-frame iframe {
+.post-preview > img {
   width: 100%;
   height: 100%;
-  border: 0;
+  display: block;
+  object-fit: cover;
+  transition: transform 180ms ease;
 }
 
-.post-picture-frame {
-  height: 470px;
-  aspect-ratio: auto;
+.post-preview:hover > img {
+  transform: scale(1.03);
+}
+
+.post-preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(32 43 59 / 30%);
+}
+
+.post-preview-overlay > span {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(32 43 59 / 72%);
+  color: white;
+  font-size: 18px;
+}
+
+.post-preview-label {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 11px;
+  background: rgb(32 43 59 / 88%);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 .post-link-card p {
