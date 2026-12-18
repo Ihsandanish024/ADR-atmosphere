@@ -49,39 +49,37 @@ const sessions = [
 
 const facebookPostSamples = [
   {
-    type: "Video post",
-    title: "Facebook video 01",
-    description:
-      "Replace this sample link with a Facebook video post URL.",
-    href: "https://web.facebook.com/HudaibiyahADR/videos/",
-    icon: "▶",
-    embed: true,
-    previewImage: undefined,
+    type: "picture post",
+    title:"Modren city court visit",
+    discription:"",
+    href: "https://web.facebook.com/photo/?fbid=122110816635570842&set=pcb.122110816815570842",
+    icon: "▧",
+    embed: "post",
   },
   {
     type: "Video post",
-    title: "Facebook video 02",
-    description:
-      "Add another Facebook video post URL here when it is ready.",
-    href: "https://web.facebook.com/HudaibiyahADR/videos/",
+    title:"divorce impact on children and family",
+    discription:"",
+    href: "https://web.facebook.com/reel/1774867730271676",
     icon: "▶",
-    embed: true,
-    previewImage: undefined,
+    embed: "video",
   },
   {
     type: "Picture post",
-    title: "Facebook picture post",
-    description:
-      "Replace this sample link with a normal Facebook photo post URL.",
+    title:"ADR session with Mufti Noman Khalid",
+    discription:"",
     href: "https://web.facebook.com/photo/?fbid=122112675573570842&set=pcb.122112675771570842",
     icon: "▧",
-    embed: false,
-    previewImage: "/images/adr%205.jpg",
+    embed: "post",
   },
 ];
 
 function getFacebookVideoEmbedUrl(videoUrl: string) {
   return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoUrl)}&show_text=false&width=560`;
+}
+
+function getFacebookPostEmbedUrl(postUrl: string) {
+  return `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(postUrl)}&show_text=true&width=500`;
 }
 
 export default function ActivitiesPage() {
@@ -289,7 +287,7 @@ export default function ActivitiesPage() {
                       {post.icon}
                     </span>
                   </div>
-                  {post.embed ? (
+                  {post.embed === "video" ? (
                     <div className="post-video-frame">
                       <iframe
                         src={getFacebookVideoEmbedUrl(post.href)}
@@ -300,14 +298,17 @@ export default function ActivitiesPage() {
                         referrerPolicy="strict-origin-when-cross-origin"
                       />
                     </div>
-                  ) : (
-                    <div className="post-picture-preview">
-                      <img
-                        src={post.previewImage}
-                        alt="Sample Facebook picture post preview"
+                  ) : post.embed === "post" ? (
+                    <div className="post-picture-frame">
+                      <iframe
+                        src={getFacebookPostEmbedUrl(post.href)}
+                        title={`${post.title} on Facebook`}
+                        loading="lazy"
+                        allow="encrypted-media; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
                       />
                     </div>
-                  )}
+                  ) : null}
                   <h3>{post.title}</h3>
                   <p>{post.description}</p>
                   <a
@@ -316,17 +317,14 @@ export default function ActivitiesPage() {
                     rel="noopener noreferrer"
                     className="post-link"
                   >
-                    {post.embed ? "Watch on Facebook" : "Open picture post"}
+                    {post.embed === "video"
+                      ? "Watch on Facebook"
+                      : "Open picture post"}
                     <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               ))}
             </div>
-
-            <p className="video-note">
-              Replace the sample Facebook URLs above with your exact video or
-              picture-post links.
-            </p>
           </div>
         </section>
       </main>

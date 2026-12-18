@@ -1206,7 +1206,7 @@ h2 em {
 }
 
 .post-video-frame,
-.post-picture-preview {
+.post-picture-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1216,15 +1216,15 @@ h2 em {
 }
 
 .post-video-frame iframe,
-.post-picture-preview img {
+.post-picture-frame iframe {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-.post-picture-preview img {
-  display: block;
-  object-fit: cover;
+.post-picture-frame {
+  height: 470px;
+  aspect-ratio: auto;
 }
 
 .post-link-card p {
