@@ -350,10 +350,7 @@ export default function ActivitiesPage() {
                 <span>YouTube content links</span>
                 <h3>YouTube videos</h3>
               </div>
-              <p>
-                Replace each sample channel link and preview image with your
-                YouTube video link and its own thumbnail.
-              </p>
+             
             </div>
 
             <div className="post-link-grid youtube-link-grid">
